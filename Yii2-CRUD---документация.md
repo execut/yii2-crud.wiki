@@ -27,8 +27,10 @@
 
 За счёт этого предлагаемый инструмент в разы сократит время разработки CRUD-ов без копи-паста\генераторов и тем самым повысит её эффективность.
 
+Перед началом создания CRUD у вас должно быть развёрнуто и настроено приложение Yii, а в нём установлен пакет [https://github.com/execut/yii2-crud](execut/yii2-crud).
+
 ## 1. Создаём модуль
-Необходимо создать модуль нашего будущего CRUD [execut\books\Module](https://github.com/execut/yii2-books/blob/master/Module.php). Чтобы Yii2 CRUD знал какая роль является администратором, необходимо в нём реализовать интерфейс [execut\crud\bootstrap\Module](https://github.com/execut/yii2-crud/blob/master/bootstrap/Module.php):
+Необходимо создать модуль нашего будущего CRUD [execut\books\Module](https://github.com/execut/yii2-books/blob/master/Module.php). Чтобы Yii2 CRUD знал какая роль является администратором, в нём нужно реализовать интерфейс [execut\crud\bootstrap\Module](https://github.com/execut/yii2-crud/blob/master/bootstrap/Module.php):
 ```php
 <?php
 namespace execut\books;
