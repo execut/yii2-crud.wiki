@@ -27,7 +27,77 @@
 
 За счёт этого предлагаемый инструмент в разы сократит время разработки CRUD-ов без копи-паста\генераторов и тем самым повысит её эффективность.
 
+## 1. Создаём БД
+
 Перед началом создания CRUD у вас должно быть развёрнуто и настроено приложение Yii, а в нём установлен пакет [https://github.com/execut/yii2-crud](execut/yii2-crud).
+
+Наш CRUD будет располагаться в vendor/execut/books. Там создаём миграции в папке ```migrations```. Для книг это [execut\books\migrations\m200708_105338_addBooksTable](https://github.com/execut/yii2-books-native/blob/master/migrations/m200708_105338_addBooksTable.php):
+```php
+namespace execut\books\migrations;
+use yii\db\Migration;
+class m200708_105338_addBooksTable extends Migration
+{
+    // Use safeUp/safeDown to run migration code within a transaction
+    public function safeUp()
+    {
+        $this->createTable('example_books', [
+            'id' => $this->primaryKey()->notNull(),
+            'name' => $this->string()->notNull(),
+        ]);
+    }
+
+    public function safeDown()
+    {
+        $this->dropTable('example_books');
+    }
+}
+```
+
+ и их авторов [execut\books\migrations\m200713_112615_addAuthorsTable](https://github.com/execut/yii2-books-native/blob/master/migrations/m200713_112615_addAuthorsTable.php).
+```php
+namespace execut\books\migrations;
+class m200713_112615_addAuthorsTable extends \yii\db\Migration
+{
+    // Use safeUp/safeDown to run migration code within a transaction
+    public function safeUp()
+    {
+        $this->createTable('example_authors', [
+            'id' => $this->primaryKey(),
+            'surname' => $this->string()->notNull(),
+            'name' => $this->string()->notNull(),
+            'short_description' => $this->text(),
+            'biography' => $this->text(),
+            'birthday' => $this->date(),
+            'popularity' => $this->integer()->unsigned(),
+            'email' => $this->string(),
+            'image' => $this->binary(),
+            'image_211' => $this->binary(),
+            'image_name' => $this->string(),
+            'image_extension' => $this->string(),
+            'image_md5' => $this->string(64),
+            'image_mime_type' => $this->string(),
+            'main_book_id' => $this->integer()->unsigned(),
+            'created' => $this->dateTime()->notNull()->defaultValue('now()'),
+            'updated' => $this->dateTime(),
+        ]);
+        $this->createTable('example_authors_vs_books', [
+            'id' => $this->primaryKey(),
+            'example_author_id' => $this->integer()->notNull(),
+            'example_book_id' => $this->integer()->notNull(),
+        ]);
+        $this->addForeignKey('example_authors_vs_books_example_author_id_fk', 'example_authors_vs_books', 'example_author_id', 'example_authors', 'id');
+        $this->addForeignKey('example_authors_vs_books_example_book_id_fk', 'example_authors_vs_books', 'example_book_id', 'example_books', 'id');
+    }
+
+    public function safeDown()
+    {
+        $this->dropTable('example_authors_vs_books');
+        $this->dropTable('example_authors');
+    }
+}
+```
+
+Даный код можно в разы сократить, используя пакет [execut/yii2-migration](https://github.com/execut/yii2-migration). В качестве примера там приведён именно наш случай книг и их авторов. Обратитесь к его документации, чтобы узнать как это сделать.
 
 ## 1. Создаём модуль
 Необходимо создать модуль нашего будущего CRUD [execut\books\Module](https://github.com/execut/yii2-books/blob/master/Module.php). Чтобы Yii2 CRUD знал какая роль является администратором, в нём нужно реализовать интерфейс [execut\crud\bootstrap\Module](https://github.com/execut/yii2-crud/blob/master/bootstrap/Module.php):
