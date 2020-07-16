@@ -63,7 +63,7 @@ class Module extends \yii\base\Module implements \execut\crud\bootstrap\Module
 * [execut\booksNative\models\Author](https://github.com/execut/yii2-books-native/blob/master/models/Author.php)
 * [execut\booksNative\models\AuthorVsBook](https://github.com/execut/yii2-books-native/blob/master/models/AuthorVsBook.php)
 
-Или другие модели в более компактном и функциональном [yii2-crud-fields](https://github.com/execut/yii2-crud-fields) варианте:
+Или другие модели в более компактном и функциональном варианте с использованием [yii2-crud-fields](https://github.com/execut/yii2-crud-fields):
 * [execut\books\models\Book](https://github.com/execut/yii2-books/blob/master/models/Book.php)
 * [execut\books\models\Author](https://github.com/execut/yii2-books/blob/master/models/Author.php)
 * [execut\books\models\AuthorVsBook](https://github.com/execut/yii2-books/blob/master/models/AuthorVsBook.php)
