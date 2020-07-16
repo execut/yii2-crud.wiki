@@ -115,9 +115,6 @@ class Module extends \yii\base\Module implements \execut\crud\bootstrap\Module
 ## 3. Создаём модели
 Необходимо создать 3 модели для управления книгами, авторами и связями между ними. В моделях, для которых нужен CRUD, для книг и авторов необходимо объявить 6 методов для успешной работы CRUD:
 ```php
-namespace execut\books\models;
-class Book extends ActiveRecord
-{
     // Название таблицы в БД
     public static function tableName();
     // DataProvider для вывода списка
@@ -130,19 +127,19 @@ class Book extends ActiveRecord
     public function getFormFields();
     // Подписи атрибутов
     public function attributeLabels();
-}
 ```
-Можно взять готовые версии для этих моделей в нативной версии. Необходимо заменить booksNative на books:
+Можно взять готовые версии для этих моделей в нативной версии. Прежде чем использовать, замените пространство имён booksNative на books:
 * [execut\booksNative\models\Book](https://github.com/execut/yii2-books-native/blob/master/models/Book.php)
 * [execut\booksNative\models\Author](https://github.com/execut/yii2-books-native/blob/master/models/Author.php)
 * [execut\booksNative\models\AuthorVsBook](https://github.com/execut/yii2-books-native/blob/master/models/AuthorVsBook.php)
-или более компактном и функциональном [yii2-crud-fields](https://github.com/execut/yii2-crud-fields) варианте:
+
+Или другие модели в более компактном и функциональном [yii2-crud-fields](https://github.com/execut/yii2-crud-fields) варианте:
 * [execut\books\models\Book](https://github.com/execut/yii2-books/blob/master/models/Book.php)
 * [execut\books\models\Author](https://github.com/execut/yii2-books/blob/master/models/Author.php)
 * [execut\books\models\AuthorVsBook](https://github.com/execut/yii2-books/blob/master/models/AuthorVsBook.php)
 
 ## 4. Создаём контроллер
-Создаём контроллер [execut\books\controllers\BooksController](https://github.com/execut/yii2-books/blob/master/controllers/BooksController.php) с одним небольшим методом actions(), который объявляет все необходимые действия автоматически:
+Создадим контроллер [execut\books\controllers\BooksController](https://github.com/execut/yii2-books/blob/master/controllers/BooksController.php) с одним небольшим методом actions(), который объявляет все необходимые действия автоматически:
 
 ```php
 namespace execut\books\controllers;
@@ -171,7 +168,18 @@ class BooksController extends Controller
 1. Нет представлений index и update, все обявлено автоматически и инкапсулировано с помощью [execut/yii2-actions](https://github.com/execut/yii2-actions)
 1. Нет необходимости формировать по всем интефейсам подписи-названия модели, они рассчитываются автоматически
 
-## 4. Настраиваем навигацию
+Теперь нашим CRUD-ом уже можно пользоваться, подключив модуль в конфиге приложения:
+```php
+return [
+    'modules' => [
+        'books' => [
+            'class' => \execut\books\Module::class,
+        ]
+    ]
+];
+```
+
+## 5. Настраиваем навигацию
 Если вы хотите, чтобы Yii2 CRUD автоматически настраивал вашу навигацию, то для этого подключите к своему проекту [execut/yii2-navigation](https://github.com/execut/yii2-navigation) и настройте его.
 
 Пишем пускатель навигации для нашей модели [execut\books\bootstrap\backend\Bootstrapper](https://github.com/execut/yii2-books/blob/master/bootstrap/backend/Bootstrapper.php):
