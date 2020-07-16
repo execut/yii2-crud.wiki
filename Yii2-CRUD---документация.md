@@ -1,4 +1,4 @@
-В качестве примера рассмотрим процесс создания CRUD-а книг и их авторов. Такой CRUD для сравнения уже реализованн в нативном виде в данном пакете [execut/yii2-crud-native](https://github.com/execut/yii2-crud-native), а с использованием Yii2 CRUD в этом [execut/yii2-books](https://github.com/execut/yii2-books). Все примеры в дальнейшем будут ссылаться на них.
+В качестве примера рассмотрим процесс создания CRUD-а книг и их авторов. Такой CRUD для сравнения уже реализован в нативном виде в данном пакете [execut/yii2-crud-native](https://github.com/execut/yii2-crud-native), а с использованием Yii2 CRUD в этом [execut/yii2-books](https://github.com/execut/yii2-books). Все примеры в дальнейшем будут ссылаться на них.
 
 Функционал, реализованный в нативном CRUD-е раcсписан на [этой странице](https://github.com/execut/yii2-books-native/wiki/Реализованный-функционал). С помощью Yii2 CRUD мы можем автоматизировать создание следующих блоков:
 * Навигация CRUD
@@ -93,7 +93,7 @@ class BooksController extends Controller
 1. Нет представлений index и update, все обявлено автоматически и инкапсулировано с помощью [execut/yii2-actions](https://github.com/execut/yii2-actions)
 1. Нет необходимости формировать по всем интефейсам подписи-названия модели, они рассчитываются автоматически
 
-## 3. Настраиваем навигацию
+## 4. Настраиваем навигацию
 Если вы хотите, чтобы Yii2 CRUD автоматически настраивал вашу навигацию, то для этого подключите к своему проекту [execut/yii2-navigation](https://github.com/execut/yii2-navigation) и настройте его.
 
 Пишем пускатель навигации для нашей модели [execut\books\bootstrap\backend\Bootstrapper](https://github.com/execut/yii2-books/blob/master/bootstrap/backend/Bootstrapper.php):
@@ -120,7 +120,7 @@ class Bootstrapper implements \execut\crud\bootstrap\Bootstrapper
     }
 }
 ```
-## 4. Делаем пускатель модуля
+## 5. Делаем пускатель модуля
 Чтобы модуль успешно открывался и срабатывали его переводы, нам необходимо сделать его запуск с помощью класса:
 ```php
 <?php
@@ -172,7 +172,7 @@ class Backend extends \execut\crud\bootstrap\Backend
 }
 ```
 
-## 5. Запускаем приложение
+## 6. Запускаем приложение
 Добавляем пускатель в конфигурацию бэкенд приложения и CRUD после этого должен успешно заработать по адресу /books:
 ```php
 return [
