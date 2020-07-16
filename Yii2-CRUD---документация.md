@@ -42,10 +42,9 @@ class Module extends \yii\base\Module implements \execut\crud\bootstrap\Module
 ```
 
 ## 2. Создаём модель
-В модели нам нужно написать 6 методов для успешной работы CRUD:
+Необходимо создать модель для управления книгами [execut\books\models\Book](https://github.com/execut/yii2-books/blob/master/models/Book.php). Там нам нужно объявить 6 методов для успешной работы CRUD:
 ```php
-<?php
-namespace execut\booksNative\models;
+namespace execut\books\models;
 class Book extends ActiveRecord
 {
     // Название таблицы в БД
@@ -62,7 +61,7 @@ class Book extends ActiveRecord
     public function attributeLabels();
 }
 ```
-Полный код можно посмотреть в [execut\booksNative\models\Book](https://github.com/execut/yii2-books-native/blob/master/models/Book.php). Поскольку в модели используется полностью типовой код, то её размер уменьшить в два раза поможет [execut/yii2-crud-fields](https://github.com/execut/yii2-crud-fields). В документации данного пакета приведён пример как это сделать и превратить её в более компактную [execut\books\models\Book](https://github.com/execut/yii2-books/blob/master/models/Book.php).
+Полный код можно посмотреть в [execut\booksNative\models\Book](https://github.com/execut/yii2-books-native/blob/master/models/Book.php). Её размер можно уменьшить в два раза с помощью [execut/yii2-crud-fields](https://github.com/execut/yii2-crud-fields). В документации данного пакета приведён пример как это сделать и превратить её в более компактную [execut\books\models\Book](https://github.com/execut/yii2-books/blob/master/models/Book.php).
 
 ## 3. Создаём контроллер
 Создаём контроллер [execut\books\controllers\BooksController](https://github.com/execut/yii2-books/blob/master/controllers/BooksController.php) с одним небольшим методом actions(), который объявляет все необходимые действия автоматически:
