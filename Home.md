@@ -1,3 +1,3 @@
 Welcome to Yii2 CRUD wiki! Please, select language:
 * [English](english)
-* [Русский](Русский)
+* [Yii2-CRUD---документация](Русский)
