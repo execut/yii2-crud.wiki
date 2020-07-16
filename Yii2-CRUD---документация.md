@@ -105,11 +105,11 @@ class BooksController extends Controller
 
 Пишем пускатель навигации для наших моделей [execut\books\bootstrap\backend\Bootstrapper](https://github.com/execut/yii2-books/blob/master/bootstrap/backend/Bootstrapper.php):
 ```php
-<?php
 namespace execut\books\bootstrap\backend;
 use execut\crud\navigation\Configurator;
 use execut\navigation\Component;
 use execut\books\models\Book;
+use execut\books\models\Author;
 //...
 class Bootstrapper implements \execut\crud\bootstrap\Bootstrapper
 {
@@ -132,6 +132,26 @@ class Bootstrapper implements \execut\crud\bootstrap\Bootstrapper
             'controller' => 'authors',
         ]);
         //...
+    }
+}
+```
+
+И подключаем его в пускателе модуля [execut\books\bootstrap\Backend](https://github.com/execut/yii2-books/blob/master/bootstrap/Backend.php):
+```php
+namespace execut\books\bootstrap;
+use execut\crud\bootstrap\Bootstrapper;
+class Backend extends \execut\crud\bootstrap\Backend
+{
+    /**
+     * @return Bootstrapper
+     */
+    public function getBootstrapper(): Bootstrapper
+    {
+        if ($this->bootstrapper === null) {
+            $this->bootstrapper = new \execut\books\bootstrap\backend\Bootstrapper;
+        }
+
+        return $this->bootstrapper;
     }
 }
 ```
