@@ -33,7 +33,6 @@
 
 Наш CRUD будет располагаться в vendor/execut/books. Там создаём миграции в папке ```migrations```. Для книг это [execut\books\migrations\m200708_105338_addBooksTable](https://github.com/execut/yii2-books-native/blob/master/migrations/m200708_105338_addBooksTable.php):
 ```php
-namespace execut\books\migrations;
 use yii\db\Migration;
 class m200708_105338_addBooksTable extends Migration
 {
@@ -55,7 +54,6 @@ class m200708_105338_addBooksTable extends Migration
 
  и их авторов [execut\books\migrations\m200713_112615_addAuthorsTable](https://github.com/execut/yii2-books-native/blob/master/migrations/m200713_112615_addAuthorsTable.php).
 ```php
-namespace execut\books\migrations;
 class m200713_112615_addAuthorsTable extends \yii\db\Migration
 {
     // Use safeUp/safeDown to run migration code within a transaction
@@ -77,7 +75,7 @@ class m200713_112615_addAuthorsTable extends \yii\db\Migration
             'image_md5' => $this->string(64),
             'image_mime_type' => $this->string(),
             'main_book_id' => $this->integer()->unsigned(),
-            'created' => $this->dateTime()->notNull()->defaultValue('now()'),
+            'created' => $this->dateTime()->notNull()->defaultExpression('now()'),
             'updated' => $this->dateTime(),
         ]);
         $this->createTable('example_authors_vs_books', [
@@ -97,9 +95,12 @@ class m200713_112615_addAuthorsTable extends \yii\db\Migration
 }
 ```
 
-Даный код можно в разы сократить, используя пакет [execut/yii2-migration](https://github.com/execut/yii2-migration). В качестве примера там приведён именно наш случай книг и их авторов. Обратитесь к его документации, чтобы узнать как это сделать.
+Даный код можно в разы сократить, используя пакет [execut/yii2-migration](https://github.com/execut/yii2-migration). В качестве примера там приведён именно наш случай книг и их авторов. Обратитесь к его документации, чтобы узнать как это сделать. Применяем миграции:
+```php
+./yii migrate/up --migrationPath=vendor/execut/books/migrations --interactive=0
+```
 
-## 1. Создаём модуль
+## 2. Создаём модуль
 Необходимо создать модуль нашего будущего CRUD [execut\books\Module](https://github.com/execut/yii2-books/blob/master/Module.php). Чтобы Yii2 CRUD знал какая роль является администратором, в нём нужно реализовать интерфейс [execut\crud\bootstrap\Module](https://github.com/execut/yii2-crud/blob/master/bootstrap/Module.php):
 ```php
 namespace execut\books;
@@ -111,8 +112,8 @@ class Module extends \yii\base\Module implements \execut\crud\bootstrap\Module
 }
 ```
 
-## 2. Создаём модель
-Необходимо создать модель для управления книгами [execut\books\models\Book](https://github.com/execut/yii2-books/blob/master/models/Book.php). Там нам нужно объявить 6 методов для успешной работы CRUD:
+## 3. Создаём модели
+Необходимо создать 3 модели для управления книгами, авторами и связями между ними. В моделях, для которых нужен CRUD, для книг и авторов необходимо объявить 6 методов для успешной работы CRUD:
 ```php
 namespace execut\books\models;
 class Book extends ActiveRecord
@@ -131,9 +132,16 @@ class Book extends ActiveRecord
     public function attributeLabels();
 }
 ```
-Полный код можно посмотреть в [execut\booksNative\models\Book](https://github.com/execut/yii2-books-native/blob/master/models/Book.php). Её размер можно уменьшить в два раза с помощью [execut/yii2-crud-fields](https://github.com/execut/yii2-crud-fields). В документации данного пакета приведён пример как это сделать и превратить её в более компактную [execut\books\models\Book](https://github.com/execut/yii2-books/blob/master/models/Book.php).
+Можно взять готовые версии для этих моделей в нативной версии. Необходимо заменить booksNative на books:
+* [execut\booksNative\models\Book](https://github.com/execut/yii2-books-native/blob/master/models/Book.php)
+* [execut\booksNative\models\Author](https://github.com/execut/yii2-books-native/blob/master/models/Author.php)
+* [execut\booksNative\models\AuthorVsBook](https://github.com/execut/yii2-books-native/blob/master/models/AuthorVsBook.php)
+или более компактном и функциональном [yii2-crud-fields](https://github.com/execut/yii2-crud-fields) варианте:
+* [execut\books\models\Book](https://github.com/execut/yii2-books/blob/master/models/Book.php)
+* [execut\books\models\Author](https://github.com/execut/yii2-books/blob/master/models/Author.php)
+* [execut\books\models\AuthorVsBook](https://github.com/execut/yii2-books/blob/master/models/AuthorVsBook.php)
 
-## 3. Создаём контроллер
+## 4. Создаём контроллер
 Создаём контроллер [execut\books\controllers\BooksController](https://github.com/execut/yii2-books/blob/master/controllers/BooksController.php) с одним небольшим методом actions(), который объявляет все необходимые действия автоматически:
 
 ```php
