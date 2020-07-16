@@ -32,7 +32,6 @@
 ## 1. Создаём модуль
 Необходимо создать модуль нашего будущего CRUD [execut\books\Module](https://github.com/execut/yii2-books/blob/master/Module.php). Чтобы Yii2 CRUD знал какая роль является администратором, в нём нужно реализовать интерфейс [execut\crud\bootstrap\Module](https://github.com/execut/yii2-crud/blob/master/bootstrap/Module.php):
 ```php
-<?php
 namespace execut\books;
 class Module extends \yii\base\Module implements \execut\crud\bootstrap\Module
 {
